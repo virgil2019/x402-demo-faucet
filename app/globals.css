@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: linear-gradient(135deg, #e0e7ff 0%, #f3e8ff 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+}
+
+#__next {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Extra large text sizes */
+.text-mega {
+  font-size: 200px;
+  line-height: 1;
+}
+
+.text-huge {
+  font-size: 160px;
+}
+
+.text-xxxl {
+  font-size: 128px;
+}
+
+.text-giant {
+  font-size: 96px;
+}
+
+.text-xlarge {
+  font-size: 80px;
+}
+
+.input-lg {
+  font-size: 48px;
+  padding: 24px 40px;
+  height: auto;
+  min-height: 120px;
+}
+
+.btn-lg {
+  font-size: 48px;
+  padding: 24px 60px;
+  height: auto;
+  min-height: 120px;
+}
+

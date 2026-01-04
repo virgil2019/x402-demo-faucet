@@ -1,0 +1,23 @@
+node_modules/
+.next/
+dist/
+build/
+.env
+.env.local
+.env.*.local
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.turbo/
+prisma/dev.db
+prisma/dev.db-journal
+
+# Do NOT ignore .env.local.example - it's safe to commit as it contains no real secrets
+
