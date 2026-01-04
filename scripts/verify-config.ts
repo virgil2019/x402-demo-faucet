@@ -65,12 +65,18 @@ async function main() {
     process.exit(1);
   }
 
-  if (!/^0x[a-fA-F0-9]{64}$/.test(privateKey)) {
+  if (!privateKey || !/^0x[a-fA-F0-9]{64}$/.test(privateKey)) {
     console.error("❌ Invalid private key format");
     process.exit(1);
   }
 
   console.log("✅ Address formats are valid\n");
+
+  // Validate RPC URL
+  if (!rpcUrl) {
+    console.error("❌ RPC URL is not configured");
+    process.exit(1);
+  }
 
   // Test RPC connection
   console.log("🌐 Testing RPC connection...");
