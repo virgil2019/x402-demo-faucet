@@ -62,8 +62,8 @@ export default function Faucet() {
       };
       setConfig(config);
     } catch (err) {
-      console.error("Failed to load config:", err);
-      setError("Failed to load configuration");
+        console.error("Failed to load config:", err);
+        setError("Failed to load configuration");
     }
   }, []);
 
@@ -72,7 +72,7 @@ export default function Faucet() {
     if (!addr) return;
 
     try {
-      const response = await fetch("/api/claim-status", {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/claim-status`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ address: addr, type: "token" }),
@@ -92,7 +92,7 @@ export default function Faucet() {
     if (!addr) return;
 
     try {
-      const response = await fetch("/api/claim-status", {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/claim-status`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ address: addr, type: "eth" }),
@@ -203,7 +203,7 @@ export default function Faucet() {
       console.log(`Claiming ${config?.faucet.claimAmount} tokens for ${normalizedAddress}`);
 
       // First check claim status
-      const statusResponse = await fetch("/api/claim-status", {
+      const statusResponse = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/claim-status`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ address: normalizedAddress }),
@@ -220,7 +220,7 @@ export default function Faucet() {
       }
 
       // Then process claim
-      const claimResponse = await fetch("/api/claim", {
+      const claimResponse = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/claim`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ address: normalizedAddress }),
@@ -271,7 +271,7 @@ export default function Faucet() {
       console.log(`Claiming ${config?.eth.claimAmount} ETH for ${normalizedAddress}`);
 
       // First check claim status
-      const statusResponse = await fetch("/api/claim-status", {
+      const statusResponse = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/claim-status`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ address: normalizedAddress, type: "eth" }),
@@ -288,7 +288,7 @@ export default function Faucet() {
       }
 
       // Then process claim
-      const claimResponse = await fetch("/api/claim", {
+      const claimResponse = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/claim`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ address: normalizedAddress, type: "eth" }),
